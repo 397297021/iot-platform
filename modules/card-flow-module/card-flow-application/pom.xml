@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://maven.apache.org/POM/4.0.0"
+         xmlns="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <artifactId>card-flow-module</artifactId>
+        <groupId>com.popjoy.iot</groupId>
+        <relativePath>../pom.xml</relativePath>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>card-flow-application</artifactId>
+    <description>物联网卡流量管理模块应用层</description>
+
+    <dependencies>
+        <!-- 物联网卡流量管理服务模块 -->
+        <dependency>
+            <artifactId>card-flow-service</artifactId>
+            <groupId>com.popjoy.iot</groupId>
+        </dependency>
+    </dependencies>
+</project>

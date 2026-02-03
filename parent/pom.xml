@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <artifactId>iot-deploy</artifactId>
+        <groupId>com.popjoy.iot</groupId>
+        <relativePath>../deploy/pom.xml</relativePath>
+        <version>${revision}</version>
+    </parent>
+
+    <packaging>pom</packaging>
+
+    <artifactId>iot-parent</artifactId>
+
+    <properties>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+    </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- 物联网平台模块依赖 -->
+            <dependency>
+                <artifactId>iot-common</artifactId>
+                <groupId>com.popjoy.iot</groupId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- 设备管理模块 -->
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>device-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>device-domain</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>device-service</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>device-application</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>device-query</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>device-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>device-listener</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>device-infrastructure</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- 协议管理模块 -->
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>protocol-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>protocol-domain</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>protocol-service</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>protocol-application</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>protocol-query</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>protocol-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>protocol-listener</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>protocol-infrastructure</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- 物联网卡流量管理模块 -->
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>card-flow-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>card-flow-domain</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>card-flow-service</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>card-flow-application</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>card-flow-query</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>card-flow-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>card-flow-listener</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.popjoy.iot</groupId>
+                <artifactId>card-flow-infrastructure</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- Smart Framework 核心依赖 -->
+            <dependency>
+                <artifactId>smart-dependencies</artifactId>
+                <groupId>org.smartframework</groupId>
+                <scope>import</scope>
+                <type>pom</type>
+                <version>${smart.frm.version}</version>
+                <optional>true</optional>  <!-- 添加 optional -->
+            </dependency>
+
+            <!-- 事件驱动框架 -->
+            <dependency>
+                <groupId>io.github.onion-pattern</groupId>
+                <artifactId>event</artifactId>
+                <version>${onion-pattern.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.github.onion-pattern</groupId>
+                <artifactId>event-rocketmq</artifactId>
+                <version>${onion-pattern.version}</version>
+            </dependency>
+
+            <!-- 状态机 -->
+            <dependency>
+                <groupId>org.springframework.statemachine</groupId>
+                <artifactId>spring-statemachine-starter</artifactId>
+                <version>${spring.statemachine.version}</version>
+            </dependency>
+
+            <!-- 工具包 -->
+            <dependency>
+                <groupId>com.popjoy.commons.kits</groupId>
+                <artifactId>common</artifactId>
+                <version>${commons-kits.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.popjoy.commons.kits</groupId>
+                <artifactId>administrative-divisions</artifactId>
+                <version>${commons-kits.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.popjoy.commons.kits</groupId>
+                <artifactId>smart-boot</artifactId>
+                <version>${commons-kits.version}</version>
+            </dependency>
+
+            <!-- MyBatis Plus -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-generator</artifactId>
+                <version>${mybatis-plus-generator.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring</artifactId>
+                <version>${mybatis-plus-springboot3.version}</version>
+            </dependency>
+
+            <!-- 其他工具 -->
+            <dependency>
+                <groupId>io.github.biezhi</groupId>
+                <artifactId>TinyPinyin</artifactId>
+                <version>${pinyin.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>eu.bitwalker</groupId>
+                <artifactId>UserAgentUtils</artifactId>
+                <version>${bitwalker.version}</version>
+            </dependency>
+
+            <!-- JWT -->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+
+            <!-- 微信小程序SDK -->
+            <dependency>
+                <groupId>com.github.binarywang</groupId>
+                <artifactId>weixin-java-miniapp</artifactId>
+                <version>${binarywang.weixin.java.version}</version>
+            </dependency>
+
+            <!-- Spring Cloud Alibaba -->
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${spring-cloud-alibaba.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- JMolecules -->
+            <dependency>
+                <groupId>org.jmolecules</groupId>
+                <artifactId>jmolecules-bom</artifactId>
+                <version>${jmolecules.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- SpringDoc OpenAPI -->
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
+                <version>2.8.13</version>
+            </dependency>
+
+            <!-- Spring Modulith -->
+            <dependency>
+                <groupId>org.springframework.modulith</groupId>
+                <artifactId>spring-modulith-docs</artifactId>
+                <version>${spring-modulith.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- 测试依赖 -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-test</artifactId>
+                <scope>test</scope>
+                <version>${spring-boot-starter-test.version}</version>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+</project>

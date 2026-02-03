@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <artifactId>iot-modules</artifactId>
+        <groupId>com.popjoy.iot</groupId>
+        <relativePath>../pom.xml</relativePath>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>device-module</artifactId>
+    <description>物联网平台设备管理模块</description>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>device-common</module>
+        <module>device-domain</module>
+        <module>device-service</module>
+        <module>device-application</module>
+        <module>device-query</module>
+        <module>device-api</module>
+        <module>device-listener</module>
+        <module>device-infrastructure</module>
+    </modules>
+</project>

@@ -1,0 +1,23 @@
+spring:
+  # 开发环境数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/iot_platform?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # 开发环境Redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+
+# 开发环境日志配置
+logging:
+  level:
+    com.popjoy.iot: DEBUG
+    org.springframework: INFO
+    com.baomidou.mybatisplus: DEBUG
+    java.sql: DEBUG
+    org.springframework.web: DEBUG

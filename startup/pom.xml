@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <artifactId>iot-parent</artifactId>
+        <groupId>com.popjoy.iot</groupId>
+        <relativePath>../parent/pom.xml</relativePath>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>iot-startup</artifactId>
+    <description>物联网平台启动模块</description>
+
+    <dependencies>
+        <!-- 平台公共模块 -->
+        <dependency>
+            <artifactId>iot-common</artifactId>
+            <groupId>com.popjoy.iot</groupId>
+        </dependency>
+
+        <!-- 设备模块API -->
+        <dependency>
+            <artifactId>device-api</artifactId>
+            <groupId>com.popjoy.iot</groupId>
+        </dependency>
+
+        <!-- 协议模块API -->
+        <dependency>
+            <artifactId>protocol-api</artifactId>
+            <groupId>com.popjoy.iot</groupId>
+        </dependency>
+
+        <!-- 物联网卡流量管理模块API -->
+        <dependency>
+            <artifactId>card-flow-api</artifactId>
+            <groupId>com.popjoy.iot</groupId>
+        </dependency>
+
+        <!-- Spring Boot WebFlux -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Actuator -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- 配置处理器 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Swagger/OpenAPI -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+
+        <!-- 数据库连接 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <version>3.5.3.1</version>
+        </dependency>
+
+        <!-- MySQL驱动 -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+        </dependency>
+
+        <!-- 连接池 -->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>druid-spring-boot-starter</artifactId>
+            <version>1.2.16</version>
+        </dependency>
+
+        <!-- Redis -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis-reactive</artifactId>
+        </dependency>
+
+        <!-- Smart Framework -->
+        <dependency>
+            <groupId>org.smartframework</groupId>
+            <artifactId>smart-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.smartframework</groupId>
+            <artifactId>smart-cqrs-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.smartframework</groupId>
+            <artifactId>smart-edd-spring-boot-starter</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.popjoy.iot.startup.IotPlatformApplication</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

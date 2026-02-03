@@ -1,0 +1,117 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: iot-platform
+
+  profiles:
+    active: dev
+
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/iot_platform?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 5
+      max-active: 20
+      min-idle: 5
+      max-wait: 60000
+      validation-query: SELECT 1
+      test-on-borrow: false
+      test-on-return: false
+      test-while-idle: true
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+
+  # Redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+# 日志配置
+logging:
+  level:
+    com.popjoy.iot: INFO
+    org.springframework: INFO
+    com.baomidou.mybatisplus: DEBUG
+    java.sql: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 物联网平台配置
+iot:
+  platform:
+    name: "物联网统一平台"
+    version: "1.0.0"
+    description: "支持多协议设备接入的物联网平台"
+
+# 设备管理配置
+device:
+  cache:
+    enabled: true
+    ttl: 3600
+  state-machine:
+    enabled: true
+
+# 协议管理配置
+protocol:
+  cache:
+    enabled: true
+    ttl: 7200
+
+# 物联网卡流量管理配置
+card-flow:
+  sync:
+    enabled: true
+    interval: 300
+  alert:
+    enabled: true
+    threshold: 0.8
+
+# Smart Framework配置
+smart:
+  framework:
+    version: 2.0.3-SNAPSHOT
+    event:
+      enabled: true
+      publisher: rocketmq
+    cqrs:
+      enabled: true
+      read-model-sync: async
+
+# 管理端点配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+# OpenAPI配置
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method

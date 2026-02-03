@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://maven.apache.org/POM/4.0.0"
+         xmlns="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <artifactId>device-module</artifactId>
+        <groupId>com.popjoy.iot</groupId>
+        <relativePath>../pom.xml</relativePath>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>device-query</artifactId>
+    <description>设备管理模块查询层</description>
+
+    <dependencies>
+        <!-- 设备公共模块 -->
+        <dependency>
+            <artifactId>device-common</artifactId>
+            <groupId>com.popjoy.iot</groupId>
+        </dependency>
+
+        <!-- 设备基础设施 -->
+        <dependency>
+            <artifactId>device-infrastructure</artifactId>
+            <groupId>com.popjoy.iot</groupId>
+        </dependency>
+
+        <!-- MyBatis Plus -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring</artifactId>
+        </dependency>
+    </dependencies>
+</project>

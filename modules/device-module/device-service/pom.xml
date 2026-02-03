@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <artifactId>device-module</artifactId>
+        <groupId>com.popjoy.iot</groupId>
+        <relativePath>../pom.xml</relativePath>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>device-service</artifactId>
+    <description>设备管理模块领域服务层</description>
+
+    <dependencies>
+        <!-- 设备域模块 -->
+        <dependency>
+            <artifactId>device-domain</artifactId>
+            <groupId>com.popjoy.iot</groupId>
+        </dependency>
+
+        <!-- Spring Boot -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- Smart Framework 服务 -->
+        <dependency>
+            <artifactId>smart-edd-spring-boot-starter</artifactId>
+            <groupId>org.smartframework</groupId>
+        </dependency>
+
+        <!-- 状态机 -->
+        <dependency>
+            <groupId>org.springframework.statemachine</groupId>
+            <artifactId>spring-statemachine-starter</artifactId>
+        </dependency>
+    </dependencies>
+</project>
